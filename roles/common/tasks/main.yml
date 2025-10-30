@@ -1,0 +1,25 @@
+---
+- name: Update apt repository cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Install baseline system packages
+  apt:
+    name:
+      - curl
+      - wget
+      - git
+      - htop
+      - ufw
+      - fail2ban
+      - chrony
+      - ca-certificates
+      - software-properties-common
+    state: present
+
+- name: Ensure Chrony time synchronization is running
+  service:
+    name: chrony
+    state: started
+    enabled: yes

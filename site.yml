@@ -2,6 +2,5 @@
 - name: Production Linux Server Base Provisioning & Security Hardening
   hosts: all
   become: yes
-  tasks:
-    - name: Ping target hosts
-      ansible.builtin.ping:
+  roles:
+    - common
