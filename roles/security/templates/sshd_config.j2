@@ -1,0 +1,14 @@
+# Secured SSH Server Configuration - Managed by Ansible
+
+Port {{ ssh_port | default(22) }}
+Protocol 2
+PermitRootLogin no
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+PubkeyAuthentication yes
+X11Forwarding no
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowTcpForwarding no
+UsePAM yes
