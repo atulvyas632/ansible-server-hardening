@@ -1,0 +1,29 @@
+---
+- name: Set UFW default input policy to DROP
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Set UFW default output policy to ALLOW
+  community.general.ufw:
+    direction: outgoing
+    policy: allow
+
+- name: Allow SSH traffic
+  community.general.ufw:
+    rule: allow
+    port: "{{ ssh_port }}"
+    proto: tcp
+
+- name: Allow HTTP and HTTPS traffic
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - '80'
+    - '443'
+
+- name: Enable UFW firewall service
+  community.general.ufw:
+    state: enabled
