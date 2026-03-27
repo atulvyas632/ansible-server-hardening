@@ -5,3 +5,9 @@
   roles:
     - common
     - security
+
+- name: Deploy Nginx Reverse Proxy Tier
+  hosts: webservers
+  become: yes
+  roles:
+    - nginx
