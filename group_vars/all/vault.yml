@@ -1,0 +1,4 @@
+# Ansible Vault Encrypted Credentials Example
+# Decrypt using: ansible-vault decrypt group_vars/all/vault.yml
+vault_db_password: "ANSIBLE_VAULT;1.1;AES256;sample_hash_encrypted_string"
+vault_api_secret_key: "ANSIBLE_VAULT;1.1;AES256;sample_api_secret_key_hash"

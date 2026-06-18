@@ -1,0 +1,2 @@
+# Create a .vault_pass file containing your secret master password
+# Run playbooks using: ansible-playbook site.yml --vault-password-file .vault_pass
